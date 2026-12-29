@@ -1,0 +1,612 @@
+{
+  "voice": "es-CO-GonzaloNeural",
+  "rate": "+12%",
+  "pauseBetweenScenesSeconds": 0.2,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalDurationSeconds": 34.05,
+  "totalFrames": 1021,
+  "hasVoiceoverAudio": false,
+  "scenes": [
+    {
+      "id": "scene1",
+      "index": 0,
+      "text": "¿Estás en Venezuela y quieres crear videos animados con inteligencia artificial gratis? Aquí tienes la solución",
+      "badge": "NAVIDAD • IA GRATIS",
+      "accent": "#E63946",
+      "audioStart": 0.15,
+      "audioEnd": 7.95,
+      "audioDuration": 7.8,
+      "startFrame": 0,
+      "endFrame": 242,
+      "durationInFrames": 242,
+      "words": [
+        {
+          "text": "¿Estás",
+          "start": 0.15,
+          "end": 0.5579,
+          "startFrame": 4,
+          "endFrame": 17
+        },
+        {
+          "text": "en",
+          "start": 0.5579,
+          "end": 0.7211,
+          "startFrame": 17,
+          "endFrame": 22
+        },
+        {
+          "text": "Venezuela",
+          "start": 0.7211,
+          "end": 1.4553,
+          "startFrame": 22,
+          "endFrame": 44
+        },
+        {
+          "text": "y",
+          "start": 1.4553,
+          "end": 1.6184,
+          "startFrame": 44,
+          "endFrame": 49
+        },
+        {
+          "text": "quieres",
+          "start": 1.6184,
+          "end": 2.1895,
+          "startFrame": 49,
+          "endFrame": 66
+        },
+        {
+          "text": "crear",
+          "start": 2.1895,
+          "end": 2.5974,
+          "startFrame": 66,
+          "endFrame": 78
+        },
+        {
+          "text": "videos",
+          "start": 2.5974,
+          "end": 3.0868,
+          "startFrame": 78,
+          "endFrame": 93
+        },
+        {
+          "text": "animados",
+          "start": 3.0868,
+          "end": 3.7395,
+          "startFrame": 93,
+          "endFrame": 112
+        },
+        {
+          "text": "con",
+          "start": 3.7395,
+          "end": 3.9842,
+          "startFrame": 112,
+          "endFrame": 120
+        },
+        {
+          "text": "inteligencia",
+          "start": 3.9842,
+          "end": 4.9632,
+          "startFrame": 120,
+          "endFrame": 149
+        },
+        {
+          "text": "artificial",
+          "start": 4.9632,
+          "end": 5.7789,
+          "startFrame": 149,
+          "endFrame": 173
+        },
+        {
+          "text": "gratis?",
+          "start": 5.7789,
+          "end": 6.2684,
+          "startFrame": 173,
+          "endFrame": 188
+        },
+        {
+          "text": "Aquí",
+          "start": 6.2684,
+          "end": 6.5947,
+          "startFrame": 188,
+          "endFrame": 198
+        },
+        {
+          "text": "tienes",
+          "start": 6.5947,
+          "end": 7.0842,
+          "startFrame": 198,
+          "endFrame": 213
+        },
+        {
+          "text": "la",
+          "start": 7.0842,
+          "end": 7.2474,
+          "startFrame": 213,
+          "endFrame": 217
+        },
+        {
+          "text": "solución",
+          "start": 7.2474,
+          "end": 7.9,
+          "startFrame": 217,
+          "endFrame": 237
+        }
+      ]
+    },
+    {
+      "id": "scene2",
+      "index": 1,
+      "text": "Muchos te cobran más de doscientos dólares por un curso pero solo por Navidad tienes siete días para llevarte la guía completa",
+      "badge": "SOLO NAVIDAD • 7 DÍAS",
+      "accent": "#F4A261",
+      "audioStart": 8.15,
+      "audioEnd": 16.75,
+      "audioDuration": 8.6,
+      "startFrame": 242,
+      "endFrame": 506,
+      "durationInFrames": 264,
+      "words": [
+        {
+          "text": "Muchos",
+          "start": 8.15,
+          "end": 8.6386,
+          "startFrame": 244,
+          "endFrame": 259
+        },
+        {
+          "text": "te",
+          "start": 8.6386,
+          "end": 8.8014,
+          "startFrame": 259,
+          "endFrame": 264
+        },
+        {
+          "text": "cobran",
+          "start": 8.8014,
+          "end": 9.29,
+          "startFrame": 264,
+          "endFrame": 279
+        },
+        {
+          "text": "más",
+          "start": 9.29,
+          "end": 9.5343,
+          "startFrame": 279,
+          "endFrame": 286
+        },
+        {
+          "text": "de",
+          "start": 9.5343,
+          "end": 9.6971,
+          "startFrame": 286,
+          "endFrame": 291
+        },
+        {
+          "text": "doscientos",
+          "start": 9.6971,
+          "end": 10.5114,
+          "startFrame": 291,
+          "endFrame": 315
+        },
+        {
+          "text": "dólares",
+          "start": 10.5114,
+          "end": 11.0814,
+          "startFrame": 315,
+          "endFrame": 332
+        },
+        {
+          "text": "por",
+          "start": 11.0814,
+          "end": 11.3257,
+          "startFrame": 332,
+          "endFrame": 340
+        },
+        {
+          "text": "un",
+          "start": 11.3257,
+          "end": 11.4886,
+          "startFrame": 340,
+          "endFrame": 345
+        },
+        {
+          "text": "curso",
+          "start": 11.4886,
+          "end": 11.8957,
+          "startFrame": 345,
+          "endFrame": 357
+        },
+        {
+          "text": "pero",
+          "start": 11.8957,
+          "end": 12.2214,
+          "startFrame": 357,
+          "endFrame": 367
+        },
+        {
+          "text": "solo",
+          "start": 12.2214,
+          "end": 12.5471,
+          "startFrame": 367,
+          "endFrame": 376
+        },
+        {
+          "text": "por",
+          "start": 12.5471,
+          "end": 12.7914,
+          "startFrame": 376,
+          "endFrame": 384
+        },
+        {
+          "text": "Navidad",
+          "start": 12.7914,
+          "end": 13.3614,
+          "startFrame": 384,
+          "endFrame": 401
+        },
+        {
+          "text": "tienes",
+          "start": 13.3614,
+          "end": 13.85,
+          "startFrame": 401,
+          "endFrame": 416
+        },
+        {
+          "text": "siete",
+          "start": 13.85,
+          "end": 14.2571,
+          "startFrame": 416,
+          "endFrame": 428
+        },
+        {
+          "text": "días",
+          "start": 14.2571,
+          "end": 14.5829,
+          "startFrame": 428,
+          "endFrame": 437
+        },
+        {
+          "text": "para",
+          "start": 14.5829,
+          "end": 14.9086,
+          "startFrame": 437,
+          "endFrame": 447
+        },
+        {
+          "text": "llevarte",
+          "start": 14.9086,
+          "end": 15.56,
+          "startFrame": 447,
+          "endFrame": 467
+        },
+        {
+          "text": "la",
+          "start": 15.56,
+          "end": 15.7229,
+          "startFrame": 467,
+          "endFrame": 472
+        },
+        {
+          "text": "guía",
+          "start": 15.7229,
+          "end": 16.0486,
+          "startFrame": 472,
+          "endFrame": 481
+        },
+        {
+          "text": "completa",
+          "start": 16.0486,
+          "end": 16.7,
+          "startFrame": 481,
+          "endFrame": 501
+        }
+      ]
+    },
+    {
+      "id": "scene3",
+      "index": 2,
+      "text": "Historias reales, casos de misterio o datos virales con personajes, mapas y escenas animadas hechas desde tu celular",
+      "badge": "HISTORIAS • DATOS • MISTERIO",
+      "accent": "#2A9D8F",
+      "audioStart": 16.95,
+      "audioEnd": 25.15,
+      "audioDuration": 8.2,
+      "startFrame": 505,
+      "endFrame": 758,
+      "durationInFrames": 253,
+      "words": [
+        {
+          "text": "Historias",
+          "start": 16.95,
+          "end": 17.6909,
+          "startFrame": 508,
+          "endFrame": 531
+        },
+        {
+          "text": "reales,",
+          "start": 17.6909,
+          "end": 18.1848,
+          "startFrame": 531,
+          "endFrame": 546
+        },
+        {
+          "text": "casos",
+          "start": 18.1848,
+          "end": 18.5965,
+          "startFrame": 546,
+          "endFrame": 558
+        },
+        {
+          "text": "de",
+          "start": 18.5965,
+          "end": 18.7611,
+          "startFrame": 558,
+          "endFrame": 563
+        },
+        {
+          "text": "misterio",
+          "start": 18.7611,
+          "end": 19.4197,
+          "startFrame": 563,
+          "endFrame": 583
+        },
+        {
+          "text": "o",
+          "start": 19.4197,
+          "end": 19.5843,
+          "startFrame": 583,
+          "endFrame": 588
+        },
+        {
+          "text": "datos",
+          "start": 19.5843,
+          "end": 19.996,
+          "startFrame": 588,
+          "endFrame": 600
+        },
+        {
+          "text": "virales",
+          "start": 19.996,
+          "end": 20.5722,
+          "startFrame": 600,
+          "endFrame": 617
+        },
+        {
+          "text": "con",
+          "start": 20.5722,
+          "end": 20.8192,
+          "startFrame": 617,
+          "endFrame": 625
+        },
+        {
+          "text": "personajes,",
+          "start": 20.8192,
+          "end": 21.6424,
+          "startFrame": 625,
+          "endFrame": 649
+        },
+        {
+          "text": "mapas",
+          "start": 21.6424,
+          "end": 22.054,
+          "startFrame": 649,
+          "endFrame": 662
+        },
+        {
+          "text": "y",
+          "start": 22.054,
+          "end": 22.2187,
+          "startFrame": 662,
+          "endFrame": 667
+        },
+        {
+          "text": "escenas",
+          "start": 22.2187,
+          "end": 22.7949,
+          "startFrame": 667,
+          "endFrame": 684
+        },
+        {
+          "text": "animadas",
+          "start": 22.7949,
+          "end": 23.4535,
+          "startFrame": 684,
+          "endFrame": 704
+        },
+        {
+          "text": "hechas",
+          "start": 23.4535,
+          "end": 23.9475,
+          "startFrame": 704,
+          "endFrame": 718
+        },
+        {
+          "text": "desde",
+          "start": 23.9475,
+          "end": 24.3591,
+          "startFrame": 718,
+          "endFrame": 731
+        },
+        {
+          "text": "tu",
+          "start": 24.3591,
+          "end": 24.5237,
+          "startFrame": 731,
+          "endFrame": 736
+        },
+        {
+          "text": "celular",
+          "start": 24.5237,
+          "end": 25.1,
+          "startFrame": 736,
+          "endFrame": 753
+        }
+      ]
+    },
+    {
+      "id": "scene4",
+      "index": 3,
+      "text": "Solo por Navidad llévate la guía a tres mil bolívares, entra al enlace de mi descripción o ve al comentario fijado",
+      "badge": "OFERTA NAVIDAD • 3.000 BS",
+      "accent": "#E63946",
+      "audioStart": 25.35,
+      "audioEnd": 32.95,
+      "audioDuration": 7.6,
+      "startFrame": 757,
+      "endFrame": 1021,
+      "durationInFrames": 264,
+      "words": [
+        {
+          "text": "Solo",
+          "start": 25.35,
+          "end": 25.6679,
+          "startFrame": 760,
+          "endFrame": 770
+        },
+        {
+          "text": "por",
+          "start": 25.6679,
+          "end": 25.9063,
+          "startFrame": 770,
+          "endFrame": 777
+        },
+        {
+          "text": "Navidad",
+          "start": 25.9063,
+          "end": 26.4626,
+          "startFrame": 777,
+          "endFrame": 794
+        },
+        {
+          "text": "llévate",
+          "start": 26.4626,
+          "end": 27.0189,
+          "startFrame": 794,
+          "endFrame": 811
+        },
+        {
+          "text": "la",
+          "start": 27.0189,
+          "end": 27.1779,
+          "startFrame": 811,
+          "endFrame": 815
+        },
+        {
+          "text": "guía",
+          "start": 27.1779,
+          "end": 27.4958,
+          "startFrame": 815,
+          "endFrame": 825
+        },
+        {
+          "text": "a",
+          "start": 27.4958,
+          "end": 27.6547,
+          "startFrame": 825,
+          "endFrame": 830
+        },
+        {
+          "text": "tres",
+          "start": 27.6547,
+          "end": 27.9726,
+          "startFrame": 830,
+          "endFrame": 839
+        },
+        {
+          "text": "mil",
+          "start": 27.9726,
+          "end": 28.2111,
+          "startFrame": 839,
+          "endFrame": 846
+        },
+        {
+          "text": "bolívares,",
+          "start": 28.2111,
+          "end": 28.9263,
+          "startFrame": 846,
+          "endFrame": 868
+        },
+        {
+          "text": "entra",
+          "start": 28.9263,
+          "end": 29.3237,
+          "startFrame": 868,
+          "endFrame": 880
+        },
+        {
+          "text": "al",
+          "start": 29.3237,
+          "end": 29.4826,
+          "startFrame": 880,
+          "endFrame": 884
+        },
+        {
+          "text": "enlace",
+          "start": 29.4826,
+          "end": 29.9595,
+          "startFrame": 884,
+          "endFrame": 899
+        },
+        {
+          "text": "de",
+          "start": 29.9595,
+          "end": 30.1184,
+          "startFrame": 899,
+          "endFrame": 904
+        },
+        {
+          "text": "mi",
+          "start": 30.1184,
+          "end": 30.2774,
+          "startFrame": 904,
+          "endFrame": 908
+        },
+        {
+          "text": "descripción",
+          "start": 30.2774,
+          "end": 31.1516,
+          "startFrame": 908,
+          "endFrame": 935
+        },
+        {
+          "text": "o",
+          "start": 31.1516,
+          "end": 31.3105,
+          "startFrame": 935,
+          "endFrame": 939
+        },
+        {
+          "text": "ve",
+          "start": 31.3105,
+          "end": 31.4695,
+          "startFrame": 939,
+          "endFrame": 944
+        },
+        {
+          "text": "al",
+          "start": 31.4695,
+          "end": 31.6284,
+          "startFrame": 944,
+          "endFrame": 949
+        },
+        {
+          "text": "comentario",
+          "start": 31.6284,
+          "end": 32.4232,
+          "startFrame": 949,
+          "endFrame": 973
+        },
+        {
+          "text": "fijado",
+          "start": 32.4232,
+          "end": 32.9,
+          "startFrame": 973,
+          "endFrame": 987
+        }
+      ]
+    }
+  ]
+}

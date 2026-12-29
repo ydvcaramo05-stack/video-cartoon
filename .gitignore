@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+.remotion/
+.cache/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+public/audio/*.tmp.*
+public/audio/scenes/
