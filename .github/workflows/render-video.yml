@@ -11,9 +11,9 @@ on:
         required: false
         default: "es-CO-GonzaloNeural"
       rate:
-        description: "Velocidad de voz (ej: +12%)"
+        description: "Velocidad de voz (ej: +13%)"
         required: false
-        default: "+12%"
+        default: "+13%"
       pause_seconds:
         description: "Respiro en segundos entre escenas"
         required: false
@@ -71,7 +71,7 @@ jobs:
       - name: Generar SFX cartoon y voz Edge TTS por escena
         env:
           TTS_VOICE: ${{ github.event.inputs.voice || 'es-CO-GonzaloNeural' }}
-          TTS_RATE: ${{ github.event.inputs.rate || '+12%' }}
+          TTS_RATE: ${{ github.event.inputs.rate || '+13%' }}
           TTS_PAUSE_SECONDS: ${{ github.event.inputs.pause_seconds || '0.2' }}
         run: |
           python3 scripts/generate_sfx.py

@@ -10,6 +10,7 @@ import {
 import { loadFont } from '@remotion/google-fonts/Nunito';
 import { BottomBadge } from './components/BottomBadge';
 import { KaraokeSubtitles } from './components/KaraokeSubtitles';
+import { TopSceneBar } from './components/TopSceneBar';
 import { THEME } from './components/theme';
 import {
   TIMELINE,
@@ -45,7 +46,7 @@ const SceneTransitionFlash: React.FC = () => {
 
 export const NavidadCartoonVideo: React.FC = () => {
   const globalFrame = useCurrentFrame();
-  const { scenes, hasVoiceoverAudio } = TIMELINE;
+  const { scenes, hasVoiceoverAudio, totalFrames } = TIMELINE;
 
   const activeScene =
     scenes.find(
@@ -113,7 +114,18 @@ export const NavidadCartoonVideo: React.FC = () => {
         );
       })}
 
-      {/* Subtítulos karaoke centrados arriba con resaltado en píldora */}
+      {/* Píldora superior de escena + barra fina de progreso */}
+      {activeScene && (
+        <TopSceneBar
+          sceneTitle={activeScene.badge}
+          sceneIndex={activeScene.index}
+          sceneStartFrame={activeScene.startFrame}
+          accentColor={activeScene.accent}
+          totalFrames={totalFrames}
+        />
+      )}
+
+      {/* Subtítulos karaoke centrados en mayúsculas gruesas con contorno negro y píldora activa */}
       {activeScene && (
         <KaraokeSubtitles
           words={activeScene.words}
