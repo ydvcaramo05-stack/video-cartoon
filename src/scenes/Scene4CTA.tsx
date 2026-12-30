@@ -3,335 +3,297 @@ import {
   AbsoluteFill,
   Audio,
   Sequence,
-  interpolate,
   spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { ChristmasLights, FestiveSnowfall } from '../components/ArchitectureDecor';
-import { CameraRig } from '../components/CameraRig';
-import { Character2D } from '../components/Character2D';
+import { FestiveSnowfall } from '../components/ArchitectureDecor';
 import { FONT_FAMILY, THEME } from '../components/theme';
+import {
+  type WordTiming,
+  getKeywordLocalFrame,
+} from '../config/videoConfig';
 
-interface SceneProps {
+interface KineticSceneProps {
   durationInFrames: number;
-  isSpeaking: boolean;
+  sceneStartFrame: number;
+  words: WordTiming[];
 }
 
 /**
- * Escena 4: Cierre limpio SIN bucle.
- * Personaje 2D señalando hacia abajo donde destaca "OFERTA NAVIDAD 3.000 BS"
- * y llamado al enlace de la descripción o comentario fijado.
+ * Corte 4 (Oferta y cierre):
+ * "Solo por Navidad, llévatela por siete días a tres mil bolívares. Entra al enlace de mi perfil o comenta GUÍA."
+ * -> Zoom en "3.000 BS" y cierre seco en "ENLACE EN PERFIL / COMENTA GUÍA".
  */
-export const Scene4CTA: React.FC<SceneProps> = ({
+export const Scene4CTA: React.FC<KineticSceneProps> = ({
   durationInFrames,
-  isSpeaking,
+  sceneStartFrame,
+  words,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const cardPop = spring({
-    frame: Math.max(0, frame - 6),
-    fps,
-    config: { damping: 12, stiffness: 190, mass: 0.78 },
-  });
-
-  const ctaPop = spring({
-    frame: Math.max(0, frame - 24),
-    fps,
-    config: { damping: 13, stiffness: 200, mass: 0.72 },
-  });
-
-  // Flechas descendentes suaves y contenidas (sin bucle brusco al final)
-  const settleFade = interpolate(
-    frame,
-    [0, 12, Math.max(20, durationInFrames - 1)],
-    [0, 1, 1],
-    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  const priceFrame = getKeywordLocalFrame(
+    words,
+    ['tres', 'mil', 'bolivares'],
+    sceneStartFrame,
+    durationInFrames,
+    0.42
   );
-  const arrowBob =
-    frame < durationInFrames - 18 ? Math.sin(frame * 0.24) * 8 : 0;
+  const ctaFrame = getKeywordLocalFrame(
+    words,
+    ['entra', 'enlace'],
+    sceneStartFrame,
+    durationInFrames,
+    0.66
+  );
+
+  const isPriceZoom = frame >= priceFrame && frame < ctaFrame;
+  const isCTAClose = frame >= ctaFrame;
+
+  const introPop = spring({
+    frame,
+    fps,
+    config: { damping: 10, stiffness: 250, mass: 0.6 },
+  });
+  const pricePop = spring({
+    frame: Math.max(0, frame - priceFrame),
+    fps,
+    config: { damping: 8, stiffness: 300, mass: 0.55 },
+  });
+  const ctaPop = spring({
+    frame: Math.max(0, frame - ctaFrame),
+    fps,
+    config: { damping: 10, stiffness: 300, mass: 0.55 },
+  });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#1B4332', overflow: 'hidden' }}>
+    <AbsoluteFill
+      style={{
+        backgroundColor: isCTAClose ? '#0B132B' : '#0F3D2E',
+        overflow: 'hidden',
+      }}
+    >
+      {/* SFX whoosh en entrada, 3.000 BS y cierre seco ENLACE EN PERFIL / COMENTA GUÍA */}
       <Sequence from={0} durationInFrames={16}>
-        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.34} />
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.44} />
       </Sequence>
-      <Sequence from={6} durationInFrames={22}>
-        <Audio src={staticFile('sfx/rise.wav')} volume={0.36} />
+      {priceFrame > 4 && (
+        <Sequence from={priceFrame} durationInFrames={16}>
+          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.54} />
+        </Sequence>
+      )}
+      <Sequence from={ctaFrame} durationInFrames={16}>
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.54} />
       </Sequence>
-      <Sequence from={26} durationInFrames={22}>
-        <Audio src={staticFile('sfx/chime.wav')} volume={0.3} />
-      </Sequence>
 
-      <CameraRig
-        durationInFrames={durationInFrames}
-        zoomFrom={1.03}
-        zoomTo={1.0}
-        enterPop
-      >
-        {/* Fondo arquitectónico festivo con arco dorado y rojo pino */}
-        <div
+      <div
+        style={{
+          position: 'absolute',
+          inset: -80,
+          background: isCTAClose
+            ? 'radial-gradient(circle at 50% 42%, #1E293B 0%, #0F172A 62%, #020617 100%)'
+            : 'radial-gradient(circle at 50% 42%, #1E6B52 0%, #0F3D2E 58%, #072018 100%)',
+        }}
+      />
+      <FestiveSnowfall count={18} color="rgba(255, 224, 130, 0.65)" />
+
+      {/* Sub-fase 1: SOLO POR NAVIDAD / 7 DÍAS */}
+      {!isPriceZoom && !isCTAClose && (
+        <AbsoluteFill
           style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(180deg, #163B30 0%, #1E5643 58%, #133128 100%)',
-          }}
-        />
-        {/* Rayos radiales muy sutiles */}
-        <svg
-          width="1080"
-          height="1920"
-          viewBox="-540 -960 1080 1920"
-          style={{ position: 'absolute', inset: 0, opacity: 0.14 }}
-        >
-          {Array.from({ length: 16 }).map((_, i) => (
-            <polygon
-              key={i}
-              points="0,120 -55,-1100 55,-1100"
-              fill={THEME.gold}
-              transform={`rotate(${i * 22.5})`}
-            />
-          ))}
-        </svg>
-
-        {/* Arco arquitectónico cálido detrás del personaje */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '50%',
-            top: 330,
-            width: 780,
-            height: 1280,
-            transform: 'translateX(-50%)',
-            borderRadius: '390px 390px 42px 42px',
-            backgroundColor: THEME.cream,
-            border: `10px solid ${THEME.ink}`,
-            boxShadow: `0 18px 0 ${THEME.ink}`,
-          }}
-        />
-
-        <ChristmasLights top={6} />
-        <FestiveSnowfall count={16} color="rgba(255, 224, 130, 0.78)" />
-
-        {/* PERSONAJE 2D SEÑALANDO HACIA ABAJO */}
-        <Character2D
-          pose="pointDown"
-          mood="excited"
-          isSpeaking={isSpeaking}
-          christmasHat
-          scale={1.36}
-          style={{
-            position: 'absolute',
-            left: '50%',
-            marginLeft: -170,
-            top: 410,
-            zIndex: 25,
-          }}
-        />
-
-        {/* Flechas animadas apuntando a la oferta */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '50%',
-            top: 865,
-            transform: `translate(-50%, ${arrowBob}px)`,
-            opacity: settleFade,
             display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingBottom: 170,
             gap: 28,
-            zIndex: 26,
-          }}
-        >
-          {[0, 1].map((i) => (
-            <svg key={i} width="54" height="54" viewBox="0 0 54 54" fill="none">
-              <path
-                d="M27 6V40M27 40L12 25M27 40L42 25"
-                stroke={THEME.ink}
-                strokeWidth="13"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M27 6V40M27 40L12 25M27 40L42 25"
-                stroke={THEME.red}
-                strokeWidth="6.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          ))}
-        </div>
-
-        {/* TARJETA HERO: OFERTA NAVIDAD / 3.000 BS */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '50%',
-            top: 938,
-            width: 820,
-            transform: `translateX(-50%) scale(${0.65 + cardPop * 0.35})`,
-            opacity: Math.min(1, cardPop * 1.4),
-            zIndex: 30,
+            transform: `scale(${0.86 + introPop * 0.14})`,
           }}
         >
           <div
             style={{
-              position: 'relative',
-              backgroundColor: THEME.red,
-              border: `9px solid ${THEME.ink}`,
-              borderRadius: 40,
-              padding: '38px 34px 36px',
-              boxShadow: `0 16px 0 ${THEME.ink}`,
+              backgroundColor: '#FFD60A',
+              border: `8px solid ${THEME.ink}`,
+              borderRadius: 999,
+              padding: '14px 44px',
+              boxShadow: `0 10px 0 ${THEME.ink}`,
+              fontFamily: FONT_FAMILY,
+              fontWeight: 900,
+              fontSize: 44,
+              color: THEME.ink,
+              letterSpacing: 1,
+            }}
+          >
+            ★ SOLO POR NAVIDAD ★
+          </div>
+
+          <div
+            style={{
+              backgroundColor: '#FF3B4E',
+              border: `11px solid ${THEME.ink}`,
+              borderRadius: 42,
+              padding: '38px 72px',
+              boxShadow: `0 20px 0 ${THEME.ink}`,
+              transform: 'rotate(-2deg)',
               textAlign: 'center',
             }}
           >
-            {/* Cintillo superior */}
-            <div
-              style={{
-                position: 'absolute',
-                left: '50%',
-                top: -34,
-                transform: 'translateX(-50%)',
-                backgroundColor: THEME.gold,
-                border: `6px solid ${THEME.ink}`,
-                borderRadius: 999,
-                padding: '8px 34px',
-                fontFamily: FONT_FAMILY,
-                fontWeight: 900,
-                fontSize: 32,
-                letterSpacing: 1.5,
-                color: THEME.ink,
-                whiteSpace: 'nowrap',
-                boxShadow: `0 6px 0 ${THEME.ink}`,
-              }}
-            >
-              ★ OFERTA NAVIDAD • 7 DÍAS ★
-            </div>
-
             <div
               style={{
                 fontFamily: FONT_FAMILY,
                 fontWeight: 900,
-                fontSize: 132,
-                lineHeight: 0.96,
+                fontSize: 164,
+                lineHeight: 0.92,
                 color: THEME.white,
-                textShadow: `0 8px 0 ${THEME.ink}`,
-                marginTop: 18,
+                textShadow: `0 10px 0 ${THEME.ink}`,
               }}
             >
-              3.000 BS
+              7 DÍAS
             </div>
-
             <div
               style={{
                 marginTop: 12,
                 fontFamily: FONT_FAMILY,
                 fontWeight: 900,
-                fontSize: 34,
-                color: THEME.goldLight,
-                textShadow: `0 3px 0 ${THEME.ink}`,
+                fontSize: 40,
+                color: '#FFD60A',
               }}
             >
-              Guía completa para crear videos 2D con IA gratis
+              OFERTA POR TIEMPO LIMITADO
             </div>
           </div>
-        </div>
+        </AbsoluteFill>
+      )}
 
-        {/* LLAMADO A LA ACCIÓN: ENLACE EN DESCRIPCIÓN O COMENTARIO FIJADO */}
-        <div
+      {/* Sub-fase 2: ZOOM EN "3.000 BS" */}
+      {isPriceZoom && (
+        <AbsoluteFill
           style={{
-            position: 'absolute',
-            left: '50%',
-            top: 1272,
-            width: 820,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 18,
-            transform: `translateX(-50%) translateY(${(1 - ctaPop) * 32}px)`,
-            opacity: ctaPop,
-            zIndex: 32,
+            justifyContent: 'center',
+            paddingBottom: 170,
+            transform: `scale(${0.76 + pricePop * 0.34})`,
           }}
         >
           <div
             style={{
-              width: '100%',
-              backgroundColor: THEME.white,
-              border: `6.5px solid ${THEME.ink}`,
-              borderRadius: 28,
-              padding: '20px 30px',
+              backgroundColor: '#FFD60A',
+              border: `7px solid ${THEME.ink}`,
+              borderRadius: 999,
+              padding: '12px 42px',
               boxShadow: `0 9px 0 ${THEME.ink}`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 16,
               fontFamily: FONT_FAMILY,
               fontWeight: 900,
-              fontSize: 34,
+              fontSize: 42,
               color: THEME.ink,
+              marginBottom: 24,
+            }}
+          >
+            SOLO NAVIDAD • 7 DÍAS
+          </div>
+
+          <div
+            style={{
+              backgroundColor: '#FF3B4E',
+              border: `12px solid ${THEME.ink}`,
+              borderRadius: 48,
+              padding: '44px 58px',
+              boxShadow: `0 22px 0 ${THEME.ink}`,
+              transform: 'rotate(-2.5deg)',
               textAlign: 'center',
             }}
           >
-            <span
+            <div
               style={{
-                display: 'inline-flex',
-                width: 44,
-                height: 44,
-                borderRadius: 999,
-                backgroundColor: THEME.teal,
-                border: `4px solid ${THEME.ink}`,
-                alignItems: 'center',
-                justifyContent: 'center',
+                fontFamily: FONT_FAMILY,
+                fontWeight: 900,
+                fontSize: 184,
+                lineHeight: 0.9,
                 color: THEME.white,
-                fontSize: 24,
+                textShadow: `0 12px 0 ${THEME.ink}`,
+                whiteSpace: 'nowrap',
               }}
             >
-              ↓
-            </span>
-            ENLACE EN LA DESCRIPCIÓN
+              3.000 BS
+            </div>
+          </div>
+        </AbsoluteFill>
+      )}
+
+      {/* Sub-fase 3: CIERRE SECO EN "ENLACE EN PERFIL / COMENTA GUÍA" */}
+      {isCTAClose && (
+        <AbsoluteFill
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '0 48px 160px',
+            gap: 28,
+            transform: `scale(${0.9 + ctaPop * 0.12})`,
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: '#FF3B4E',
+              border: `6px solid ${THEME.ink}`,
+              borderRadius: 999,
+              padding: '10px 34px',
+              boxShadow: `0 7px 0 ${THEME.ink}`,
+              fontFamily: FONT_FAMILY,
+              fontWeight: 900,
+              fontSize: 34,
+              color: THEME.white,
+              letterSpacing: 1,
+            }}
+          >
+            OFERTA NAVIDAD • 3.000 BS
           </div>
 
           <div
             style={{
               width: '100%',
-              backgroundColor: THEME.gold,
-              border: `6.5px solid ${THEME.ink}`,
-              borderRadius: 28,
-              padding: '20px 30px',
-              boxShadow: `0 9px 0 ${THEME.ink}`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 16,
+              backgroundColor: THEME.white,
+              border: `10px solid ${THEME.ink}`,
+              borderRadius: 36,
+              padding: '38px 34px',
+              boxShadow: `0 16px 0 ${THEME.ink}`,
+              textAlign: 'center',
               fontFamily: FONT_FAMILY,
               fontWeight: 900,
-              fontSize: 34,
+              fontSize: 64,
+              lineHeight: 1.05,
               color: THEME.ink,
-              textAlign: 'center',
             }}
           >
-            <span
-              style={{
-                display: 'inline-flex',
-                width: 44,
-                height: 44,
-                borderRadius: 999,
-                backgroundColor: THEME.red,
-                border: `4px solid ${THEME.ink}`,
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: THEME.white,
-                fontSize: 24,
-              }}
-            >
-              ★
-            </span>
-            O EN EL COMENTARIO FIJADO
+            ENLACE EN PERFIL
           </div>
-        </div>
-      </CameraRig>
+
+          <div
+            style={{
+              width: '100%',
+              backgroundColor: '#FFD60A',
+              border: `10px solid ${THEME.ink}`,
+              borderRadius: 36,
+              padding: '40px 34px',
+              boxShadow: `0 16px 0 ${THEME.ink}`,
+              textAlign: 'center',
+              fontFamily: FONT_FAMILY,
+              fontWeight: 900,
+              fontSize: 78,
+              lineHeight: 1,
+              color: THEME.ink,
+              transform: 'rotate(-1.5deg)',
+            }}
+          >
+            COMENTA GUÍA
+          </div>
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };

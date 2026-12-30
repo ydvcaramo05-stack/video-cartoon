@@ -27,10 +27,10 @@ import edge_tts
 # VARIABLES FÁCILES DE EDITAR (también configurables por variables de entorno)
 # ==============================================================================
 DEFAULT_VOICE = "es-MX-JorgeNeural"
-DEFAULT_RATE = "+13%"
+DEFAULT_RATE = "+3%"
 DEFAULT_PITCH = "+0Hz"
 DEFAULT_VOLUME = "+0%"
-DEFAULT_PAUSE_SECONDS = 0.2
+DEFAULT_PAUSE_SECONDS = 0.1
 # ==============================================================================
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -217,13 +217,21 @@ def make_silence_wav(path: Path, seconds: float) -> None:
 
 
 def convert_to_wav(src: Path, dst: Path) -> None:
-    # Normalizamos a 44.1kHz mono PCM y recortamos silencios extremos iniciales/finales largos
-    # para que el respiro entre escenas sea exactamente pauseBetweenScenesSeconds (0.2s)
+    # Normalizamos a 44.1kHz mono PCM y recortamos silencios muertos al inicio/final
+    # para que cada corte y el cierre sean dinámicos y exactos al audio real.
+    trim_filter = (
+        "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.02,"
+        "areverse,"
+        "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,"
+        "areverse"
+    )
     cmd = [
         "ffmpeg",
         "-y",
         "-i",
         str(src),
+        "-af",
+        trim_filter,
         "-ar",
         "44100",
         "-ac",
@@ -280,8 +288,8 @@ async def main() -> None:
             config.get("pauseBetweenScenesSeconds", DEFAULT_PAUSE_SECONDS),
         )
     )
-    intro_pad = float(config.get("introPaddingSeconds", 0.15))
-    outro_pad = float(config.get("outroPaddingSeconds", 1.1))
+    intro_pad = float(config.get("introPaddingSeconds", 0.0))
+    outro_pad = float(config.get("outroPaddingSeconds", 0.08))
     fps = int(config.get("fps", 30))
     scenes_cfg = config["scenes"]
 

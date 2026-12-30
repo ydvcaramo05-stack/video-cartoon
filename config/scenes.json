@@ -1,38 +1,38 @@
 {
   "voice": "es-MX-JorgeNeural",
-  "rate": "+13%",
+  "rate": "+3%",
   "pitch": "+0Hz",
   "volume": "+0%",
-  "pauseBetweenScenesSeconds": 0.2,
-  "introPaddingSeconds": 0.15,
-  "outroPaddingSeconds": 1.1,
+  "pauseBetweenScenesSeconds": 0.1,
+  "introPaddingSeconds": 0.0,
+  "outroPaddingSeconds": 0.08,
   "fps": 30,
   "width": 1080,
   "height": 1920,
   "scenes": [
     {
       "id": "scene1",
-      "text": "¿Estás en Venezuela y quieres crear videos animados con inteligencia artificial gratis? Aquí tienes la solución",
-      "badge": "NAVIDAD • IA GRATIS",
-      "accent": "#E63946"
+      "text": "¿Sigues pagando dólares caros para animar tus videos? ¡Deja de perder tu plata!",
+      "badge": "GANCHO",
+      "accent": "#FF3B4E"
     },
     {
       "id": "scene2",
-      "text": "Muchos te cobran más de doscientos dólares por un curso pero solo por Navidad tienes siete días para llevarte la guía completa",
-      "badge": "SOLO NAVIDAD • 7 DÍAS",
-      "accent": "#F4A261"
+      "text": "Con esta GUÍA creas videos animados con inteligencia artificial gratis e ilimitados.",
+      "badge": "SOLUCIÓN • IA GRATIS",
+      "accent": "#22C55E"
     },
     {
       "id": "scene3",
-      "text": "Historias reales, casos de misterio o datos virales con personajes, mapas y escenas animadas hechas desde tu celular",
-      "badge": "HISTORIAS • DATOS • MISTERIO",
-      "accent": "#2A9D8F"
+      "text": "Si estás en VENEZUELA, no necesitas pagar cursos de doscientos dólares.",
+      "badge": "VENEZUELA",
+      "accent": "#FFD60A"
     },
     {
       "id": "scene4",
-      "text": "Solo por Navidad llévate la guía a tres mil bolívares, entra al enlace de mi descripción o ve al comentario fijado",
-      "badge": "OFERTA NAVIDAD • 3.000 BS",
-      "accent": "#E63946"
+      "text": "Solo por Navidad, llévatela por siete días a tres mil bolívares. Entra al enlace de mi perfil o comenta GUÍA.",
+      "badge": "NAVIDAD • 3.000 BS",
+      "accent": "#FF3B4E"
     }
   ]
 }
