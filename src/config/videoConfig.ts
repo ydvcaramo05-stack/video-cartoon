@@ -41,7 +41,7 @@ export interface TimelineData {
  * Variables rápidas de referencia (la fuente de verdad editable está en config/scenes.json
  * y en scripts/generate_audio.py).
  */
-export const DEFAULT_VOICE = scenesConfig.voice; // "es-CO-GonzaloNeural"
+export const DEFAULT_VOICE = scenesConfig.voice; // "es-MX-JorgeNeural"
 export const DEFAULT_RATE = scenesConfig.rate; // "+13%"
 export const PAUSE_BETWEEN_SCENES_SECONDS = scenesConfig.pauseBetweenScenesSeconds; // 0.2
 

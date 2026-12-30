@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       voice:
-        description: "Voz de Edge TTS en español (ej: es-CO-GonzaloNeural)"
+        description: "Voz de Edge TTS en español (ej: es-MX-JorgeNeural)"
         required: false
-        default: "es-CO-GonzaloNeural"
+        default: "es-MX-JorgeNeural"
       rate:
         description: "Velocidad de voz (ej: +13%)"
         required: false
@@ -70,7 +70,7 @@ jobs:
 
       - name: Generar SFX cartoon y voz Edge TTS por escena
         env:
-          TTS_VOICE: ${{ github.event.inputs.voice || 'es-CO-GonzaloNeural' }}
+          TTS_VOICE: ${{ github.event.inputs.voice || 'es-MX-JorgeNeural' }}
           TTS_RATE: ${{ github.event.inputs.rate || '+13%' }}
           TTS_PAUSE_SECONDS: ${{ github.event.inputs.pause_seconds || '0.2' }}
         run: |

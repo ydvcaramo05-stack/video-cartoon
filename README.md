@@ -6,7 +6,7 @@ Proyecto limpio en **TypeScript + Remotion** y **Edge TTS** en español para gen
 - Personaje 2D animado con parpadeo, respiración, lip-sync y poses por escena (incluyendo cierre limpio sin bucle señalando hacia abajo).
 - Movimientos dinámicos de cámara (zooms, paneos, sacudida de impacto y transiciones ágiles).
 - Efectos de sonido (SFX) cortos generados localmente en `public/sfx/*.wav`.
-- Subtítulos **karaoke** centrados en mayúsculas gruesas con contorno negro nítido, píldora activa de colores vivos (amarillo, rojo, verde, azul), píldora pequeña superior con título de escena y barra fina de progreso.
+- Subtítulos **karaoke** centrados arriba con resaltado en píldora y badge inferior por escena.
 - Narración con **Edge TTS** por escena separada, eliminando puntos y comas finales y uniendo con un respiro corto de `0.2s`.
 - Workflow listo en `.github/workflows/render-video.yml` para renderizar el MP4 en **GitHub Actions** y subirlo en **Artifacts**.
 
@@ -16,7 +16,7 @@ La configuración central vive en [`config/scenes.json`](config/scenes.json):
 
 ```json
 {
-  "voice": "es-CO-GonzaloNeural",
+  "voice": "es-MX-JorgeNeural",
   "rate": "+13%",
   "pauseBetweenScenesSeconds": 0.2
 }

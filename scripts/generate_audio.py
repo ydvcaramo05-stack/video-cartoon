@@ -5,7 +5,7 @@ quita puntos y comas finales de cada escena antes de sintetizar,
 y une todas las escenas con un respiro corto de 0.2s usando ffmpeg.
 
 Variables rápidas de configuración (también puedes editar config/scenes.json):
-- DEFAULT_VOICE: voz española de Edge TTS (por defecto es-CO-GonzaloNeural)
+- DEFAULT_VOICE: voz española de Edge TTS (por defecto es-MX-JorgeNeural)
 - DEFAULT_RATE: velocidad de locución (por defecto "+13%")
 - DEFAULT_PAUSE_SECONDS: pausa/respiro entre escenas (por defecto 0.2)
 """
@@ -26,7 +26,7 @@ import edge_tts
 # ==============================================================================
 # VARIABLES FÁCILES DE EDITAR (también configurables por variables de entorno)
 # ==============================================================================
-DEFAULT_VOICE = "es-CO-GonzaloNeural"
+DEFAULT_VOICE = "es-MX-JorgeNeural"
 DEFAULT_RATE = "+13%"
 DEFAULT_PITCH = "+0Hz"
 DEFAULT_VOLUME = "+0%"
