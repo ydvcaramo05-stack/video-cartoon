@@ -42,8 +42,8 @@ export interface TimelineData {
  * y en scripts/generate_audio.py).
  */
 export const DEFAULT_VOICE = scenesConfig.voice; // "es-MX-JorgeNeural"
-export const DEFAULT_RATE = scenesConfig.rate; // "+3%"
-export const PAUSE_BETWEEN_SCENES_SECONDS = scenesConfig.pauseBetweenScenesSeconds; // 0.1
+export const DEFAULT_RATE = scenesConfig.rate; // "+18%"
+export const PAUSE_BETWEEN_SCENES_SECONDS = scenesConfig.pauseBetweenScenesSeconds; // 0.08
 
 export const TIMELINE = rawTimeline as TimelineData;
 export const VIDEO_FPS = TIMELINE.fps;

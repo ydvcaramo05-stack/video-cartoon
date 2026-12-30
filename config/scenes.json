@@ -1,9 +1,9 @@
 {
   "voice": "es-MX-JorgeNeural",
-  "rate": "+3%",
+  "rate": "+18%",
   "pitch": "+0Hz",
   "volume": "+0%",
-  "pauseBetweenScenesSeconds": 0.1,
+  "pauseBetweenScenesSeconds": 0.08,
   "introPaddingSeconds": 0.0,
   "outroPaddingSeconds": 0.08,
   "fps": 30,
@@ -12,27 +12,21 @@
   "scenes": [
     {
       "id": "scene1",
-      "text": "¿Sigues pagando dólares caros para animar tus videos? ¡Deja de perder tu plata!",
-      "badge": "GANCHO",
-      "accent": "#FF3B4E"
-    },
-    {
-      "id": "scene2",
-      "text": "Con esta GUÍA creas videos animados con inteligencia artificial gratis e ilimitados.",
-      "badge": "SOLUCIÓN • IA GRATIS",
+      "text": "Este tipo de videos animados con IA los puedes hacer GRATIS e ilimitados.",
+      "badge": "IA GRATIS • ILIMITADO",
       "accent": "#22C55E"
     },
     {
-      "id": "scene3",
-      "text": "Si estás en VENEZUELA, no necesitas pagar cursos de doscientos dólares.",
-      "badge": "VENEZUELA",
-      "accent": "#FFD60A"
+      "id": "scene2",
+      "text": "Armas la estructura y el guion con Antigravity, subes los cambios a GitHub y dejas que el flujo automático genere la voz, sincronice los subtítulos y renderice todo sin necesitar una PC pesada ni pagar mensualidades.",
+      "badge": "ANTIGRAVITY → GITHUB",
+      "accent": "#38BDF8"
     },
     {
-      "id": "scene4",
-      "text": "Solo por Navidad, llévatela por siete días a tres mil bolívares. Entra al enlace de mi perfil o comenta GUÍA.",
+      "id": "scene3",
+      "text": "Si estás en Venezuela y quieres ahorrarte horas probando a ciegas, te dejo la GUÍA paso a paso: por Navidad está 7 días a solo 3.000 Bs. Toca el enlace de mi perfil o comenta GUÍA.",
       "badge": "NAVIDAD • 3.000 BS",
-      "accent": "#FF3B4E"
+      "accent": "#F59E0B"
     }
   ]
 }

@@ -1,463 +1,651 @@
 {
   "voice": "es-MX-JorgeNeural",
-  "rate": "+3%",
-  "pauseBetweenScenesSeconds": 0.1,
+  "rate": "+18%",
+  "pauseBetweenScenesSeconds": 0.08,
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "totalDurationSeconds": 21.28,
-  "totalFrames": 638,
+  "totalDurationSeconds": 23.64,
+  "totalFrames": 709,
   "hasVoiceoverAudio": false,
   "scenes": [
     {
       "id": "scene1",
       "index": 0,
-      "text": "¿Sigues pagando dólares caros para animar tus videos? ¡Deja de perder tu plata!",
-      "badge": "GANCHO",
-      "accent": "#FF3B4E",
+      "text": "Este tipo de videos animados con IA los puedes hacer GRATIS e ilimitados.",
+      "badge": "IA GRATIS • ILIMITADO",
+      "accent": "#22C55E",
       "audioStart": 0.0,
-      "audioEnd": 4.9,
-      "audioDuration": 4.9,
+      "audioEnd": 3.6,
+      "audioDuration": 3.6,
       "startFrame": 0,
-      "endFrame": 148,
-      "durationInFrames": 148,
+      "endFrame": 109,
+      "durationInFrames": 109,
       "words": [
         {
-          "text": "¿Sigues",
+          "text": "Este",
           "start": 0.0,
-          "end": 0.4629,
+          "end": 0.2341,
           "startFrame": 0,
+          "endFrame": 7
+        },
+        {
+          "text": "tipo",
+          "start": 0.2341,
+          "end": 0.4682,
+          "startFrame": 7,
           "endFrame": 14
         },
         {
-          "text": "pagando",
-          "start": 0.4629,
-          "end": 1.0029,
+          "text": "de",
+          "start": 0.4682,
+          "end": 0.5852,
           "startFrame": 14,
-          "endFrame": 30
+          "endFrame": 18
         },
         {
-          "text": "dólares",
-          "start": 1.0029,
-          "end": 1.5429,
-          "startFrame": 30,
-          "endFrame": 46
+          "text": "videos",
+          "start": 0.5852,
+          "end": 0.9364,
+          "startFrame": 18,
+          "endFrame": 28
         },
         {
-          "text": "caros",
-          "start": 1.5429,
-          "end": 1.9286,
-          "startFrame": 46,
-          "endFrame": 58
+          "text": "animados",
+          "start": 0.9364,
+          "end": 1.4046,
+          "startFrame": 28,
+          "endFrame": 42
         },
         {
-          "text": "para",
-          "start": 1.9286,
-          "end": 2.2371,
-          "startFrame": 58,
+          "text": "con",
+          "start": 1.4046,
+          "end": 1.5802,
+          "startFrame": 42,
+          "endFrame": 47
+        },
+        {
+          "text": "IA",
+          "start": 1.5802,
+          "end": 1.6972,
+          "startFrame": 47,
+          "endFrame": 51
+        },
+        {
+          "text": "los",
+          "start": 1.6972,
+          "end": 1.8728,
+          "startFrame": 51,
+          "endFrame": 56
+        },
+        {
+          "text": "puedes",
+          "start": 1.8728,
+          "end": 2.2239,
+          "startFrame": 56,
           "endFrame": 67
         },
         {
-          "text": "animar",
-          "start": 2.2371,
-          "end": 2.7,
+          "text": "hacer",
+          "start": 2.2239,
+          "end": 2.5166,
           "startFrame": 67,
-          "endFrame": 81
+          "endFrame": 75
         },
         {
-          "text": "tus",
-          "start": 2.7,
-          "end": 2.9314,
-          "startFrame": 81,
-          "endFrame": 88
+          "text": "GRATIS",
+          "start": 2.5166,
+          "end": 2.8677,
+          "startFrame": 75,
+          "endFrame": 86
         },
         {
-          "text": "videos?",
-          "start": 2.9314,
-          "end": 3.3943,
-          "startFrame": 88,
-          "endFrame": 102
+          "text": "e",
+          "start": 2.8677,
+          "end": 2.9848,
+          "startFrame": 86,
+          "endFrame": 90
         },
         {
-          "text": "¡Deja",
-          "start": 3.3943,
-          "end": 3.7029,
-          "startFrame": 102,
-          "endFrame": 111
-        },
-        {
-          "text": "de",
-          "start": 3.7029,
-          "end": 3.8571,
-          "startFrame": 111,
-          "endFrame": 116
-        },
-        {
-          "text": "perder",
-          "start": 3.8571,
-          "end": 4.32,
-          "startFrame": 116,
-          "endFrame": 130
-        },
-        {
-          "text": "tu",
-          "start": 4.32,
-          "end": 4.4743,
-          "startFrame": 130,
-          "endFrame": 134
-        },
-        {
-          "text": "plata!",
-          "start": 4.4743,
-          "end": 4.86,
-          "startFrame": 134,
-          "endFrame": 146
+          "text": "ilimitados.",
+          "start": 2.9848,
+          "end": 3.57,
+          "startFrame": 90,
+          "endFrame": 107
         }
       ]
     },
     {
       "id": "scene2",
       "index": 1,
-      "text": "Con esta GUÍA creas videos animados con inteligencia artificial gratis e ilimitados.",
-      "badge": "SOLUCIÓN • IA GRATIS",
-      "accent": "#22C55E",
-      "audioStart": 5.0,
-      "audioEnd": 10.2,
-      "audioDuration": 5.2,
-      "startFrame": 148,
-      "endFrame": 308,
-      "durationInFrames": 160,
+      "text": "Armas la estructura y el guion con Antigravity, subes los cambios a GitHub y dejas que el flujo automático genere la voz, sincronice los subtítulos y renderice todo sin necesitar una PC pesada ni pagar mensualidades.",
+      "badge": "ANTIGRAVITY → GITHUB",
+      "accent": "#38BDF8",
+      "audioStart": 3.68,
+      "audioEnd": 14.28,
+      "audioDuration": 10.6,
+      "startFrame": 109,
+      "endFrame": 430,
+      "durationInFrames": 321,
       "words": [
         {
-          "text": "Con",
-          "start": 5.0,
-          "end": 5.2121,
-          "startFrame": 150,
+          "text": "Armas",
+          "start": 3.68,
+          "end": 3.9704,
+          "startFrame": 110,
+          "endFrame": 119
+        },
+        {
+          "text": "la",
+          "start": 3.9704,
+          "end": 4.0865,
+          "startFrame": 119,
+          "endFrame": 123
+        },
+        {
+          "text": "estructura",
+          "start": 4.0865,
+          "end": 4.6673,
+          "startFrame": 123,
+          "endFrame": 140
+        },
+        {
+          "text": "y",
+          "start": 4.6673,
+          "end": 4.7835,
+          "startFrame": 140,
+          "endFrame": 144
+        },
+        {
+          "text": "el",
+          "start": 4.7835,
+          "end": 4.8996,
+          "startFrame": 144,
+          "endFrame": 147
+        },
+        {
+          "text": "guion",
+          "start": 4.8996,
+          "end": 5.19,
+          "startFrame": 147,
           "endFrame": 156
         },
         {
-          "text": "esta",
-          "start": 5.2121,
-          "end": 5.4948,
-          "startFrame": 156,
-          "endFrame": 165
-        },
-        {
-          "text": "GUÍA",
-          "start": 5.4948,
-          "end": 5.7775,
-          "startFrame": 165,
-          "endFrame": 173
-        },
-        {
-          "text": "creas",
-          "start": 5.7775,
-          "end": 6.131,
-          "startFrame": 173,
-          "endFrame": 184
-        },
-        {
-          "text": "videos",
-          "start": 6.131,
-          "end": 6.5551,
-          "startFrame": 184,
-          "endFrame": 197
-        },
-        {
-          "text": "animados",
-          "start": 6.5551,
-          "end": 7.1205,
-          "startFrame": 197,
-          "endFrame": 214
-        },
-        {
           "text": "con",
-          "start": 7.1205,
-          "end": 7.3326,
-          "startFrame": 214,
+          "start": 5.19,
+          "end": 5.3642,
+          "startFrame": 156,
+          "endFrame": 161
+        },
+        {
+          "text": "Antigravity,",
+          "start": 5.3642,
+          "end": 6.0031,
+          "startFrame": 161,
+          "endFrame": 180
+        },
+        {
+          "text": "subes",
+          "start": 6.0031,
+          "end": 6.2935,
+          "startFrame": 180,
+          "endFrame": 189
+        },
+        {
+          "text": "los",
+          "start": 6.2935,
+          "end": 6.4677,
+          "startFrame": 189,
+          "endFrame": 194
+        },
+        {
+          "text": "cambios",
+          "start": 6.4677,
+          "end": 6.8742,
+          "startFrame": 194,
+          "endFrame": 206
+        },
+        {
+          "text": "a",
+          "start": 6.8742,
+          "end": 6.9904,
+          "startFrame": 206,
+          "endFrame": 210
+        },
+        {
+          "text": "GitHub",
+          "start": 6.9904,
+          "end": 7.3388,
+          "startFrame": 210,
           "endFrame": 220
         },
         {
-          "text": "inteligencia",
-          "start": 7.3326,
-          "end": 8.1808,
+          "text": "y",
+          "start": 7.3388,
+          "end": 7.455,
           "startFrame": 220,
-          "endFrame": 245
+          "endFrame": 224
         },
         {
-          "text": "artificial",
-          "start": 8.1808,
-          "end": 8.8877,
-          "startFrame": 245,
+          "text": "dejas",
+          "start": 7.455,
+          "end": 7.7454,
+          "startFrame": 224,
+          "endFrame": 232
+        },
+        {
+          "text": "que",
+          "start": 7.7454,
+          "end": 7.9196,
+          "startFrame": 232,
+          "endFrame": 238
+        },
+        {
+          "text": "el",
+          "start": 7.9196,
+          "end": 8.0358,
+          "startFrame": 238,
+          "endFrame": 241
+        },
+        {
+          "text": "flujo",
+          "start": 8.0358,
+          "end": 8.3262,
+          "startFrame": 241,
+          "endFrame": 250
+        },
+        {
+          "text": "automático",
+          "start": 8.3262,
+          "end": 8.9069,
+          "startFrame": 250,
           "endFrame": 267
         },
         {
-          "text": "gratis",
-          "start": 8.8877,
-          "end": 9.3118,
+          "text": "genere",
+          "start": 8.9069,
+          "end": 9.2554,
           "startFrame": 267,
-          "endFrame": 279
+          "endFrame": 278
         },
         {
-          "text": "e",
-          "start": 9.3118,
-          "end": 9.4532,
-          "startFrame": 279,
-          "endFrame": 284
+          "text": "la",
+          "start": 9.2554,
+          "end": 9.3715,
+          "startFrame": 278,
+          "endFrame": 281
         },
         {
-          "text": "ilimitados.",
-          "start": 9.4532,
-          "end": 10.16,
-          "startFrame": 284,
-          "endFrame": 305
+          "text": "voz,",
+          "start": 9.3715,
+          "end": 9.5458,
+          "startFrame": 281,
+          "endFrame": 286
+        },
+        {
+          "text": "sincronice",
+          "start": 9.5458,
+          "end": 10.1265,
+          "startFrame": 286,
+          "endFrame": 304
+        },
+        {
+          "text": "los",
+          "start": 10.1265,
+          "end": 10.3008,
+          "startFrame": 304,
+          "endFrame": 309
+        },
+        {
+          "text": "subtítulos",
+          "start": 10.3008,
+          "end": 10.8815,
+          "startFrame": 309,
+          "endFrame": 326
+        },
+        {
+          "text": "y",
+          "start": 10.8815,
+          "end": 10.9977,
+          "startFrame": 326,
+          "endFrame": 330
+        },
+        {
+          "text": "renderice",
+          "start": 10.9977,
+          "end": 11.5204,
+          "startFrame": 330,
+          "endFrame": 346
+        },
+        {
+          "text": "todo",
+          "start": 11.5204,
+          "end": 11.7527,
+          "startFrame": 346,
+          "endFrame": 353
+        },
+        {
+          "text": "sin",
+          "start": 11.7527,
+          "end": 11.9269,
+          "startFrame": 353,
+          "endFrame": 358
+        },
+        {
+          "text": "necesitar",
+          "start": 11.9269,
+          "end": 12.4496,
+          "startFrame": 358,
+          "endFrame": 373
+        },
+        {
+          "text": "una",
+          "start": 12.4496,
+          "end": 12.6238,
+          "startFrame": 373,
+          "endFrame": 379
+        },
+        {
+          "text": "PC",
+          "start": 12.6238,
+          "end": 12.74,
+          "startFrame": 379,
+          "endFrame": 382
+        },
+        {
+          "text": "pesada",
+          "start": 12.74,
+          "end": 13.0885,
+          "startFrame": 382,
+          "endFrame": 393
+        },
+        {
+          "text": "ni",
+          "start": 13.0885,
+          "end": 13.2046,
+          "startFrame": 393,
+          "endFrame": 396
+        },
+        {
+          "text": "pagar",
+          "start": 13.2046,
+          "end": 13.495,
+          "startFrame": 396,
+          "endFrame": 405
+        },
+        {
+          "text": "mensualidades.",
+          "start": 13.495,
+          "end": 14.25,
+          "startFrame": 405,
+          "endFrame": 428
         }
       ]
     },
     {
       "id": "scene3",
       "index": 2,
-      "text": "Si estás en VENEZUELA, no necesitas pagar cursos de doscientos dólares.",
-      "badge": "VENEZUELA",
-      "accent": "#FFD60A",
-      "audioStart": 10.3,
-      "audioEnd": 14.7,
-      "audioDuration": 4.4,
-      "startFrame": 308,
-      "endFrame": 443,
-      "durationInFrames": 135,
+      "text": "Si estás en Venezuela y quieres ahorrarte horas probando a ciegas, te dejo la GUÍA paso a paso: por Navidad está 7 días a solo 3.000 Bs. Toca el enlace de mi perfil o comenta GUÍA.",
+      "badge": "NAVIDAD • 3.000 BS",
+      "accent": "#F59E0B",
+      "audioStart": 14.36,
+      "audioEnd": 23.56,
+      "audioDuration": 9.2,
+      "startFrame": 430,
+      "endFrame": 709,
+      "durationInFrames": 279,
       "words": [
         {
           "text": "Si",
-          "start": 10.3,
-          "end": 10.4478,
-          "startFrame": 309,
-          "endFrame": 313
+          "start": 14.36,
+          "end": 14.4856,
+          "startFrame": 431,
+          "endFrame": 435
         },
         {
           "text": "estás",
-          "start": 10.4478,
-          "end": 10.8173,
-          "startFrame": 313,
-          "endFrame": 325
+          "start": 14.4856,
+          "end": 14.7997,
+          "startFrame": 435,
+          "endFrame": 444
         },
         {
           "text": "en",
-          "start": 10.8173,
-          "end": 10.9651,
-          "startFrame": 325,
-          "endFrame": 329
-        },
-        {
-          "text": "VENEZUELA,",
-          "start": 10.9651,
-          "end": 11.6302,
-          "startFrame": 329,
-          "endFrame": 349
-        },
-        {
-          "text": "no",
-          "start": 11.6302,
-          "end": 11.778,
-          "startFrame": 349,
-          "endFrame": 353
-        },
-        {
-          "text": "necesitas",
-          "start": 11.778,
-          "end": 12.4431,
-          "startFrame": 353,
-          "endFrame": 373
-        },
-        {
-          "text": "pagar",
-          "start": 12.4431,
-          "end": 12.8125,
-          "startFrame": 373,
-          "endFrame": 384
-        },
-        {
-          "text": "cursos",
-          "start": 12.8125,
-          "end": 13.2559,
-          "startFrame": 384,
-          "endFrame": 398
-        },
-        {
-          "text": "de",
-          "start": 13.2559,
-          "end": 13.4037,
-          "startFrame": 398,
-          "endFrame": 402
-        },
-        {
-          "text": "doscientos",
-          "start": 13.4037,
-          "end": 14.1427,
-          "startFrame": 402,
-          "endFrame": 424
-        },
-        {
-          "text": "dólares.",
-          "start": 14.1427,
-          "end": 14.66,
-          "startFrame": 424,
-          "endFrame": 440
-        }
-      ]
-    },
-    {
-      "id": "scene4",
-      "index": 3,
-      "text": "Solo por Navidad, llévatela por siete días a tres mil bolívares. Entra al enlace de mi perfil o comenta GUÍA.",
-      "badge": "NAVIDAD • 3.000 BS",
-      "accent": "#FF3B4E",
-      "audioStart": 14.8,
-      "audioEnd": 21.2,
-      "audioDuration": 6.4,
-      "startFrame": 442,
-      "endFrame": 638,
-      "durationInFrames": 196,
-      "words": [
-        {
-          "text": "Solo",
-          "start": 14.8,
-          "end": 15.0858,
+          "start": 14.7997,
+          "end": 14.9253,
           "startFrame": 444,
-          "endFrame": 453
+          "endFrame": 448
         },
         {
-          "text": "por",
-          "start": 15.0858,
-          "end": 15.3002,
-          "startFrame": 453,
-          "endFrame": 459
+          "text": "Venezuela",
+          "start": 14.9253,
+          "end": 15.4905,
+          "startFrame": 448,
+          "endFrame": 465
         },
         {
-          "text": "Navidad,",
-          "start": 15.3002,
-          "end": 15.8004,
-          "startFrame": 459,
-          "endFrame": 474
+          "text": "y",
+          "start": 15.4905,
+          "end": 15.6162,
+          "startFrame": 465,
+          "endFrame": 468
         },
         {
-          "text": "llévatela",
-          "start": 15.8004,
-          "end": 16.4436,
-          "startFrame": 474,
-          "endFrame": 493
+          "text": "quieres",
+          "start": 15.6162,
+          "end": 16.0558,
+          "startFrame": 468,
+          "endFrame": 482
         },
         {
-          "text": "por",
-          "start": 16.4436,
-          "end": 16.658,
-          "startFrame": 493,
-          "endFrame": 500
+          "text": "ahorrarte",
+          "start": 16.0558,
+          "end": 16.6211,
+          "startFrame": 482,
+          "endFrame": 499
         },
         {
-          "text": "siete",
-          "start": 16.658,
-          "end": 17.0153,
-          "startFrame": 500,
-          "endFrame": 510
+          "text": "horas",
+          "start": 16.6211,
+          "end": 16.9351,
+          "startFrame": 499,
+          "endFrame": 508
         },
         {
-          "text": "días",
-          "start": 17.0153,
-          "end": 17.3011,
-          "startFrame": 510,
-          "endFrame": 519
-        },
-        {
-          "text": "a",
-          "start": 17.3011,
-          "end": 17.444,
-          "startFrame": 519,
+          "text": "probando",
+          "start": 16.9351,
+          "end": 17.4376,
+          "startFrame": 508,
           "endFrame": 523
         },
         {
-          "text": "tres",
-          "start": 17.444,
-          "end": 17.7299,
+          "text": "a",
+          "start": 17.4376,
+          "end": 17.5632,
           "startFrame": 523,
-          "endFrame": 532
+          "endFrame": 527
         },
         {
-          "text": "mil",
-          "start": 17.7299,
-          "end": 17.9443,
-          "startFrame": 532,
+          "text": "ciegas,",
+          "start": 17.5632,
+          "end": 17.9401,
+          "startFrame": 527,
           "endFrame": 538
         },
         {
-          "text": "bolívares.",
-          "start": 17.9443,
-          "end": 18.5874,
+          "text": "te",
+          "start": 17.9401,
+          "end": 18.0657,
           "startFrame": 538,
-          "endFrame": 558
+          "endFrame": 542
         },
         {
-          "text": "Entra",
-          "start": 18.5874,
-          "end": 18.9447,
-          "startFrame": 558,
+          "text": "dejo",
+          "start": 18.0657,
+          "end": 18.3169,
+          "startFrame": 542,
+          "endFrame": 550
+        },
+        {
+          "text": "la",
+          "start": 18.3169,
+          "end": 18.4425,
+          "startFrame": 550,
+          "endFrame": 553
+        },
+        {
+          "text": "GUÍA",
+          "start": 18.4425,
+          "end": 18.6938,
+          "startFrame": 553,
+          "endFrame": 561
+        },
+        {
+          "text": "paso",
+          "start": 18.6938,
+          "end": 18.945,
+          "startFrame": 561,
           "endFrame": 568
         },
         {
-          "text": "al",
-          "start": 18.9447,
-          "end": 19.0876,
+          "text": "a",
+          "start": 18.945,
+          "end": 19.0706,
           "startFrame": 568,
-          "endFrame": 573
+          "endFrame": 572
         },
         {
-          "text": "enlace",
-          "start": 19.0876,
-          "end": 19.5164,
-          "startFrame": 573,
+          "text": "paso:",
+          "start": 19.0706,
+          "end": 19.3218,
+          "startFrame": 572,
+          "endFrame": 580
+        },
+        {
+          "text": "por",
+          "start": 19.3218,
+          "end": 19.5103,
+          "startFrame": 580,
           "endFrame": 585
         },
         {
-          "text": "de",
-          "start": 19.5164,
-          "end": 19.6593,
+          "text": "Navidad",
+          "start": 19.5103,
+          "end": 19.9499,
           "startFrame": 585,
-          "endFrame": 590
+          "endFrame": 598
+        },
+        {
+          "text": "está",
+          "start": 19.9499,
+          "end": 20.2012,
+          "startFrame": 598,
+          "endFrame": 606
+        },
+        {
+          "text": "7",
+          "start": 20.2012,
+          "end": 20.3268,
+          "startFrame": 606,
+          "endFrame": 610
+        },
+        {
+          "text": "días",
+          "start": 20.3268,
+          "end": 20.578,
+          "startFrame": 610,
+          "endFrame": 617
+        },
+        {
+          "text": "a",
+          "start": 20.578,
+          "end": 20.7036,
+          "startFrame": 617,
+          "endFrame": 621
+        },
+        {
+          "text": "solo",
+          "start": 20.7036,
+          "end": 20.9549,
+          "startFrame": 621,
+          "endFrame": 629
+        },
+        {
+          "text": "3.000",
+          "start": 20.9549,
+          "end": 21.2061,
+          "startFrame": 629,
+          "endFrame": 636
+        },
+        {
+          "text": "Bs.",
+          "start": 21.2061,
+          "end": 21.3317,
+          "startFrame": 636,
+          "endFrame": 640
+        },
+        {
+          "text": "Toca",
+          "start": 21.3317,
+          "end": 21.5829,
+          "startFrame": 640,
+          "endFrame": 647
+        },
+        {
+          "text": "el",
+          "start": 21.5829,
+          "end": 21.7086,
+          "startFrame": 647,
+          "endFrame": 651
+        },
+        {
+          "text": "enlace",
+          "start": 21.7086,
+          "end": 22.0854,
+          "startFrame": 651,
+          "endFrame": 663
+        },
+        {
+          "text": "de",
+          "start": 22.0854,
+          "end": 22.211,
+          "startFrame": 663,
+          "endFrame": 666
         },
         {
           "text": "mi",
-          "start": 19.6593,
-          "end": 19.8022,
-          "startFrame": 590,
-          "endFrame": 594
+          "start": 22.211,
+          "end": 22.3366,
+          "startFrame": 666,
+          "endFrame": 670
         },
         {
           "text": "perfil",
-          "start": 19.8022,
-          "end": 20.231,
-          "startFrame": 594,
-          "endFrame": 607
+          "start": 22.3366,
+          "end": 22.7135,
+          "startFrame": 670,
+          "endFrame": 681
         },
         {
           "text": "o",
-          "start": 20.231,
-          "end": 20.3739,
-          "startFrame": 607,
-          "endFrame": 611
+          "start": 22.7135,
+          "end": 22.8391,
+          "startFrame": 681,
+          "endFrame": 685
         },
         {
           "text": "comenta",
-          "start": 20.3739,
-          "end": 20.8742,
-          "startFrame": 611,
-          "endFrame": 626
+          "start": 22.8391,
+          "end": 23.2788,
+          "startFrame": 685,
+          "endFrame": 698
         },
         {
           "text": "GUÍA.",
-          "start": 20.8742,
-          "end": 21.16,
-          "startFrame": 626,
-          "endFrame": 635
+          "start": 23.2788,
+          "end": 23.53,
+          "startFrame": 698,
+          "endFrame": 706
         }
       ]
     }

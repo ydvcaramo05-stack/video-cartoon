@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { WordTiming } from '../config/videoConfig';
-import { FONT_FAMILY, THEME } from './theme';
+import { FONT_FAMILY } from './theme';
 
 interface KaraokeSubtitlesProps {
   words: WordTiming[];
@@ -21,17 +21,14 @@ interface PillPalette {
   fg: string;
 }
 
-const PALETTE: PillPalette[] = [
-  { bg: '#FFD60A', fg: THEME.ink }, // Amarillo
-  { bg: '#FF3B4E', fg: THEME.white }, // Rojo
-  { bg: '#22C55E', fg: THEME.ink }, // Verde
-  { bg: '#38BDF8', fg: THEME.ink }, // Azul
+const KEYWORD_STYLES: Array<{ keys: string[]; palette: PillPalette }> = [
+  { keys: ['GRATIS', 'ILIMITADOS', 'VOZ', 'RENDERICE'], palette: { bg: '#22C55E', fg: '#052E16' } },
+  { keys: ['ANTIGRAVITY', 'SUBTITULOS', 'GUIA', 'ENLACE'], palette: { bg: '#38BDF8', fg: '#082F49' } },
+  { keys: ['GITHUB', 'AUTOMATICO', 'FLUJO'], palette: { bg: '#818CF8', fg: '#FFFFFF' } },
+  { keys: ['VENEZUELA', '3000', 'BS', 'NAVIDAD', '7', 'COMENTA'], palette: { bg: '#F59E0B', fg: '#0B0F1A' } },
 ];
 
-const YELLOW_KEYS = ['DOLARES', 'GUIA', 'VENEZUELA', '3000', 'MIL', 'TRES', 'BS', 'BOLIVARES', 'PERFIL'];
-const RED_KEYS = ['PLATA', 'DOSCIENTOS', 'NAVIDAD', 'SIETE', 'DIAS', 'COMENTA', 'DEJA'];
-const GREEN_KEYS = ['GRATIS', 'ILIMITADOS', 'ANIMADOS', 'IA', 'ARTIFICIAL'];
-const BLUE_KEYS = ['VIDEOS', 'ENLACE', 'CURSOS', 'INTELIGENCIA'];
+const DEFAULT_ACTIVE: PillPalette = { bg: '#F8FAFC', fg: '#0B0F1A' };
 
 function normKey(text: string): string {
   return text
@@ -41,19 +38,18 @@ function normKey(text: string): string {
     .toUpperCase();
 }
 
-function getWordPalette(text: string, idx: number): PillPalette {
+function getWordPalette(text: string): PillPalette {
   const k = normKey(text);
-  if (YELLOW_KEYS.includes(k)) return PALETTE[0];
-  if (RED_KEYS.includes(k)) return PALETTE[1];
-  if (GREEN_KEYS.includes(k)) return PALETTE[2];
-  if (BLUE_KEYS.includes(k)) return PALETTE[3];
-  return PALETTE[idx % PALETTE.length];
+  for (const entry of KEYWORD_STYLES) {
+    if (entry.keys.includes(k)) return entry.palette;
+  }
+  return DEFAULT_ACTIVE;
 }
 
 function chunkWords(
   words: WordTiming[],
-  maxWordsPerChunk = 3,
-  maxChars = 19
+  maxWordsPerChunk = 4,
+  maxChars = 24
 ): WordChunk[] {
   const chunks: WordChunk[] = [];
   let current: WordTiming[] = [];
@@ -100,7 +96,7 @@ export const KaraokeSubtitles: React.FC<KaraokeSubtitlesProps> = ({
   const frame = useCurrentFrame(); // global frame
   const { fps } = useVideoConfig();
 
-  const chunks = useMemo(() => chunkWords(words, 3, 19), [words]);
+  const chunks = useMemo(() => chunkWords(words, 4, 24), [words]);
 
   let activeChunkIndex = -1;
   for (let i = 0; i < chunks.length; i++) {
@@ -119,27 +115,26 @@ export const KaraokeSubtitles: React.FC<KaraokeSubtitlesProps> = ({
 
   const activeChunk = chunks[activeChunkIndex];
   const chunkChars = activeChunk.words.map((w) => w.text).join(' ').length;
-  const fontSize = chunkChars > 20 ? 48 : chunkChars > 15 ? 54 : 60;
+  const fontSize = chunkChars > 24 ? 42 : chunkChars > 19 ? 46 : 52;
 
   const chunkPop = spring({
     frame: Math.max(0, frame - activeChunk.startFrame),
     fps,
-    config: { damping: 14, stiffness: 280, mass: 0.55 },
+    config: { damping: 16, stiffness: 280, mass: 0.5 },
   });
 
   return (
     <div
       style={{
         position: 'absolute',
-        bottom: 196,
-        left: 36,
-        right: 36,
-        height: 150,
+        bottom: 132,
+        left: 44,
+        right: 44,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
         pointerEvents: 'none',
-        zIndex: 50,
+        zIndex: 55,
       }}
     >
       <div
@@ -148,23 +143,26 @@ export const KaraokeSubtitles: React.FC<KaraokeSubtitlesProps> = ({
           flexWrap: 'wrap',
           justifyContent: 'center',
           alignItems: 'center',
-          gap: '8px 6px',
-          maxWidth: 980,
-          transform: `scale(${0.92 + chunkPop * 0.08})`,
+          gap: '6px 8px',
+          maxWidth: 960,
+          padding: '16px 26px',
+          borderRadius: 26,
+          backgroundColor: 'rgba(11, 15, 26, 0.84)',
+          border: '2px solid rgba(148, 163, 184, 0.24)',
+          boxShadow: '0 14px 40px rgba(0, 0, 0, 0.55)',
+          transform: `scale(${0.94 + chunkPop * 0.06})`,
         }}
       >
         {activeChunk.words.map((word, idx) => {
           const isActive =
             frame >= word.startFrame - 1 && frame <= word.endFrame + 2;
-          const palette = getWordPalette(
-            word.text,
-            activeChunk.globalStartIndex + idx
-          );
+          const isSpoken = frame > word.endFrame + 2;
+          const palette = getWordPalette(word.text);
           const wordPop = isActive
             ? spring({
                 frame: Math.max(0, frame - word.startFrame),
                 fps,
-                config: { damping: 11, stiffness: 320, mass: 0.45 },
+                config: { damping: 12, stiffness: 320, mass: 0.45 },
               })
             : 0;
 
@@ -172,38 +170,21 @@ export const KaraokeSubtitles: React.FC<KaraokeSubtitlesProps> = ({
             <span
               key={`${activeChunkIndex}-${idx}-${word.text}`}
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                display: 'inline-block',
                 fontFamily: FONT_FAMILY,
                 fontWeight: 900,
                 fontSize,
-                lineHeight: 1.04,
-                letterSpacing: 0.5,
-                textTransform: 'uppercase',
-                whiteSpace: 'nowrap',
-                padding: '6px 16px',
-                borderRadius: 999,
-                border: isActive
-                  ? `4.5px solid ${THEME.ink}`
-                  : '4.5px solid transparent',
+                lineHeight: 1.12,
+                padding: '4px 12px',
+                borderRadius: 14,
                 backgroundColor: isActive ? palette.bg : 'transparent',
-                color: isActive ? palette.fg : THEME.white,
-                WebkitTextStroke: isActive
-                  ? palette.fg === THEME.white
-                    ? `2.5px ${THEME.ink}`
-                    : 'none'
-                  : `10px ${THEME.ink}`,
-                paintOrder: 'stroke fill',
-                boxShadow: isActive ? `0 6px 0 ${THEME.ink}` : 'none',
-                textShadow: isActive
-                  ? palette.fg === THEME.white
-                    ? `0 3px 0 ${THEME.ink}`
-                    : 'none'
-                  : `0 6px 0 rgba(21, 24, 34, 0.45)`,
-                transform: isActive
-                  ? `scale(${1 + wordPop * 0.08}) translateY(-${wordPop * 3}px)`
-                  : 'scale(1)',
+                color: isActive
+                  ? palette.fg
+                  : isSpoken
+                  ? '#F8FAFC'
+                  : 'rgba(226, 232, 240, 0.62)',
+                transform: isActive ? `scale(${1 + wordPop * 0.06})` : 'scale(1)',
+                boxShadow: isActive ? '0 4px 14px rgba(0,0,0,0.35)' : 'none',
               }}
             >
               {word.text}

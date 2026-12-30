@@ -27,10 +27,10 @@ import edge_tts
 # VARIABLES FÁCILES DE EDITAR (también configurables por variables de entorno)
 # ==============================================================================
 DEFAULT_VOICE = "es-MX-JorgeNeural"
-DEFAULT_RATE = "+3%"
+DEFAULT_RATE = "+18%"
 DEFAULT_PITCH = "+0Hz"
 DEFAULT_VOLUME = "+0%"
-DEFAULT_PAUSE_SECONDS = 0.1
+DEFAULT_PAUSE_SECONDS = 0.08
 # ==============================================================================
 
 ROOT_DIR = Path(__file__).resolve().parent.parent

@@ -9,12 +9,10 @@ import {
 } from 'remotion';
 import { loadFont } from '@remotion/google-fonts/Nunito';
 import { KaraokeSubtitles } from './components/KaraokeSubtitles';
-import { THEME } from './components/theme';
 import { TIMELINE } from './config/videoConfig';
 import { Scene1Studio } from './scenes/Scene1Studio';
 import { Scene2Offer } from './scenes/Scene2Offer';
 import { Scene3Showcase } from './scenes/Scene3Showcase';
-import { Scene4CTA } from './scenes/Scene4CTA';
 
 loadFont('normal', {
   weights: ['700', '800', '900'],
@@ -23,17 +21,17 @@ loadFont('normal', {
 
 const SceneFlashCut: React.FC = () => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 2, 6], [0.7, 0.3, 0], {
+  const opacity = interpolate(frame, [0, 2, 7], [0.42, 0.16, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: THEME.white,
+        backgroundColor: '#E2E8F0',
         opacity,
         pointerEvents: 'none',
-        zIndex: 45,
+        zIndex: 48,
       }}
     />
   );
@@ -54,13 +52,13 @@ export const NavidadCartoonVideo: React.FC = () => {
   );
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0A0F1C', overflow: 'hidden' }}>
-      {/* Audio principal dinámico generado con Edge TTS (es-MX-JorgeNeural, +3%) */}
+    <AbsoluteFill style={{ backgroundColor: '#070A12', overflow: 'hidden' }}>
+      {/* Voz dinámica generada con Edge TTS (es-MX-JorgeNeural, +18%) */}
       {hasVoiceoverAudio && (
         <Audio src={staticFile('audio/voiceover.mp3')} volume={1} />
       )}
 
-      {/* 4 cortes rápidos sin personajes, sincronizados al audio real */}
+      {/* 3 escenas rápidas sincronizadas dinámicamente al audio real */}
       {scenes.map((scene) => {
         const content = (() => {
           switch (scene.id) {
@@ -81,17 +79,9 @@ export const NavidadCartoonVideo: React.FC = () => {
                 />
               );
             case 'scene3':
-              return (
-                <Scene3Showcase
-                  durationInFrames={scene.durationInFrames}
-                  sceneStartFrame={scene.startFrame}
-                  words={scene.words}
-                />
-              );
-            case 'scene4':
             default:
               return (
-                <Scene4CTA
+                <Scene3Showcase
                   durationInFrames={scene.durationInFrames}
                   sceneStartFrame={scene.startFrame}
                   words={scene.words}
@@ -113,19 +103,18 @@ export const NavidadCartoonVideo: React.FC = () => {
         );
       })}
 
-      {/* Barra fina de progreso superior */}
+      {/* Barra fina de progreso moderna arriba */}
       <div
         style={{
           position: 'absolute',
-          top: 44,
-          left: 44,
-          right: 44,
-          height: 12,
+          top: 48,
+          left: 52,
+          right: 52,
+          height: 8,
           borderRadius: 999,
-          backgroundColor: 'rgba(255,255,255,0.28)',
-          border: `3.5px solid ${THEME.ink}`,
+          backgroundColor: 'rgba(148, 163, 184, 0.24)',
           overflow: 'hidden',
-          zIndex: 55,
+          zIndex: 60,
         }}
       >
         <div
@@ -133,12 +122,12 @@ export const NavidadCartoonVideo: React.FC = () => {
             height: '100%',
             width: `${progressPct}%`,
             borderRadius: 999,
-            background: 'linear-gradient(90deg, #FFD60A 0%, #FF3B4E 100%)',
+            background: 'linear-gradient(90deg, #22C55E 0%, #38BDF8 55%, #F59E0B 100%)',
           }}
         />
       </div>
 
-      {/* Subtítulos karaoke grandes, limpios y legibles al ritmo de la voz */}
+      {/* Subtítulos limpios, centrados abajo, al ritmo de la voz */}
       {activeScene && (
         <KaraokeSubtitles
           words={activeScene.words}

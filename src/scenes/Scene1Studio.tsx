@@ -9,11 +9,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { FONT_FAMILY, THEME } from '../components/theme';
-import {
-  type WordTiming,
-  getKeywordLocalFrame,
-} from '../config/videoConfig';
+import { FONT_FAMILY } from '../components/theme';
+import { type WordTiming, getKeywordLocalFrame } from '../config/videoConfig';
 
 interface KineticSceneProps {
   durationInFrames: number;
@@ -22,9 +19,9 @@ interface KineticSceneProps {
 }
 
 /**
- * Corte 1 (Gancho):
- * "¿Sigues pagando dólares caros para animar tus videos? ¡Deja de perder tu plata!"
- * -> Zoom fuerte en "DÓLARES" y "PLATA" con SFX whoosh ("fu").
+ * Escena 1 — Gancho de valor gratis:
+ * "Este tipo de videos animados con IA los puedes hacer GRATIS e ilimitados."
+ * Zoom marcado + whoosh ("fu") en "GRATIS".
  */
 export const Scene1Studio: React.FC<KineticSceneProps> = ({
   durationInFrames,
@@ -34,288 +31,199 @@ export const Scene1Studio: React.FC<KineticSceneProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const dolaresFrame = getKeywordLocalFrame(
+  const gratisFrame = getKeywordLocalFrame(
     words,
-    ['dolares', 'dolar'],
-    sceneStartFrame,
-    durationInFrames,
-    0.22
-  );
-  const plataFrame = getKeywordLocalFrame(
-    words,
-    ['plata'],
-    sceneStartFrame,
-    durationInFrames,
-    0.72
-  );
-
-  // Fase 1 -> Fase 2 (corte seco al llegar "deja" o cerca de "plata")
-  const dejaFrame = getKeywordLocalFrame(
-    words,
-    ['deja'],
+    ['gratis'],
     sceneStartFrame,
     durationInFrames,
     0.58
   );
 
-  const isPhase2 = frame >= dejaFrame;
+  const isGratisHit = frame >= gratisFrame;
 
-  // Zooms pronunciados de golpe
-  const enterZoom = spring({
+  const enterPop = spring({
     frame,
     fps,
-    config: { damping: 12, stiffness: 250, mass: 0.6 },
+    config: { damping: 14, stiffness: 260, mass: 0.6 },
   });
-  const dolaresPop = spring({
-    frame: Math.max(0, frame - dolaresFrame),
+  const gratisPop = spring({
+    frame: Math.max(0, frame - gratisFrame),
     fps,
-    config: { damping: 9, stiffness: 290, mass: 0.55 },
-  });
-  const plataPop = spring({
-    frame: Math.max(0, frame - plataFrame),
-    fps,
-    config: { damping: 8, stiffness: 320, mass: 0.5 },
+    config: { damping: 10, stiffness: 300, mass: 0.5 },
   });
 
-  // Sacudida de cámara en impactos
-  const shakeOffset = (hit: number, amp = 16) => {
-    const dt = frame - hit;
-    if (dt < 0 || dt > 10) return 0;
-    return Math.sin(dt * 3.4) * amp * (1 - dt / 10);
-  };
-  const shakeX = shakeOffset(dolaresFrame, 14) + shakeOffset(plataFrame, 20);
-  const shakeY = shakeOffset(plataFrame, 10) * 0.7;
-
-  // Zoom general pronunciado y rápido
-  const baseZoom = isPhase2
-    ? interpolate(frame, [dejaFrame, Math.max(dejaFrame + 1, durationInFrames)], [1.14, 1.03], {
+  const camZoom = isGratisHit
+    ? interpolate(frame, [gratisFrame, gratisFrame + 10, durationInFrames], [1.0, 1.14, 1.06], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
       })
-    : interpolate(frame, [0, Math.max(1, dejaFrame)], [1.12, 1.02], {
+    : interpolate(frame, [0, Math.max(1, gratisFrame)], [1.08, 1.0], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
       });
 
-  const bgShift = (frame * 6) % 120;
-
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: isPhase2 ? '#1A0B12' : '#101624',
-        overflow: 'hidden',
-      }}
-    >
-      {/* SFX whoosh en entrada y en las palabras clave DÓLARES y PLATA */}
+    <AbsoluteFill style={{ backgroundColor: '#090D16', overflow: 'hidden' }}>
       <Sequence from={0} durationInFrames={16}>
-        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.45} />
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.44} />
       </Sequence>
-      {dolaresFrame > 4 && (
-        <Sequence from={dolaresFrame} durationInFrames={16}>
-          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.5} />
-        </Sequence>
-      )}
-      {dejaFrame > dolaresFrame + 6 && (
-        <Sequence from={dejaFrame} durationInFrames={16}>
-          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.42} />
-        </Sequence>
-      )}
-      {plataFrame > dejaFrame + 3 && (
-        <Sequence from={plataFrame} durationInFrames={16}>
-          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.54} />
+      {gratisFrame > 3 && (
+        <Sequence from={gratisFrame} durationInFrames={16}>
+          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.55} />
         </Sequence>
       )}
 
-      {/* Fondo dinámico con líneas de velocidad diagonales */}
+      {/* Fondo moderno oscuro con cuadrícula sutil y halo verde esmeralda */}
       <div
         style={{
           position: 'absolute',
-          inset: -120,
-          background: isPhase2
-            ? 'radial-gradient(circle at 50% 42%, #7F1D1D 0%, #2B0A12 58%, #0F0508 100%)'
-            : 'radial-gradient(circle at 50% 42%, #1E2D52 0%, #111827 62%, #080C16 100%)',
+          inset: 0,
+          background:
+            'radial-gradient(circle at 50% 42%, rgba(34,197,94,0.22) 0%, rgba(15,23,42,0.92) 48%, #070A12 100%)',
         }}
       />
       <div
         style={{
           position: 'absolute',
-          inset: -140,
+          inset: 0,
           backgroundImage:
-            'repeating-linear-gradient(-45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 18px, transparent 18px, transparent 60px)',
-          transform: `translate(${bgShift}px, ${bgShift * 0.4}px)`,
+            'linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
         }}
       />
 
-      {/* Tarjetas flotantes de billetes "$" decorativas */}
-      {[
-        { x: 64, y: 310, r: -14 },
-        { x: 850, y: 360, r: 16 },
-        { x: 96, y: 1180, r: 12 },
-        { x: 830, y: 1140, r: -12 },
-      ].map((tile, i) => (
-        <div
-          key={i}
-          style={{
-            position: 'absolute',
-            left: tile.x,
-            top: tile.y + Math.sin(frame * 0.16 + i * 1.4) * 14,
-            width: 144,
-            height: 86,
-            borderRadius: 18,
-            backgroundColor: isPhase2 ? '#FF3B4E' : '#22C55E',
-            border: `6px solid ${THEME.ink}`,
-            boxShadow: `0 9px 0 ${THEME.ink}`,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            transform: `rotate(${tile.r + Math.sin(frame * 0.1 + i) * 4}deg) scale(${0.8 + enterZoom * 0.2})`,
-            fontFamily: FONT_FAMILY,
-            fontWeight: 900,
-            fontSize: 48,
-            color: THEME.white,
-          }}
-        >
-          $$$
-        </div>
-      ))}
-
-      {/* Escena central con zoom pronunciado */}
       <AbsoluteFill
         style={{
-          transform: `translate(${shakeX}px, ${shakeY}px) scale(${baseZoom})`,
+          transform: `scale(${camZoom})`,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '0 48px 180px',
+          padding: '0 64px 210px',
+          gap: 30,
         }}
       >
-        {!isPhase2 ? (
+        {/* Píldora superior de categoría */}
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 12,
+            padding: '12px 28px',
+            borderRadius: 999,
+            backgroundColor: '#131B2E',
+            border: '2px solid rgba(56,189,248,0.45)',
+            boxShadow: '0 12px 32px rgba(0,0,0,0.4)',
+            transform: `scale(${0.86 + enterPop * 0.14})`,
+          }}
+        >
+          <span
+            style={{
+              width: 12,
+              height: 12,
+              borderRadius: 999,
+              backgroundColor: '#22C55E',
+              boxShadow: '0 0 12px #22C55E',
+            }}
+          />
+          <span
+            style={{
+              fontFamily: FONT_FAMILY,
+              fontWeight: 800,
+              fontSize: 28,
+              letterSpacing: 1.8,
+              color: '#E2E8F0',
+            }}
+          >
+            VIDEOS ANIMADOS CON IA
+          </span>
+        </div>
+
+        {/* Tarjeta principal oscura moderna */}
+        <div
+          style={{
+            width: '100%',
+            backgroundColor: 'rgba(17, 24, 39, 0.92)',
+            border: isGratisHit
+              ? '3px solid rgba(34,197,94,0.85)'
+              : '2px solid rgba(148,163,184,0.22)',
+            borderRadius: 36,
+            padding: '54px 44px',
+            boxShadow: isGratisHit
+              ? '0 28px 80px rgba(34,197,94,0.28)'
+              : '0 24px 64px rgba(0,0,0,0.5)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 24,
+            transform: `scale(${isGratisHit ? 0.9 + gratisPop * 0.16 : 0.9 + enterPop * 0.1})`,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: FONT_FAMILY,
+              fontWeight: 800,
+              fontSize: 40,
+              color: '#94A3B8',
+              letterSpacing: 0.5,
+              textTransform: 'uppercase',
+            }}
+          >
+            {isGratisHit ? 'SIN PAGAR MENSUALIDADES' : 'ESTE TIPO DE VIDEOS'}
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONT_FAMILY,
+              fontWeight: 900,
+              fontSize: isGratisHit ? 148 : 88,
+              lineHeight: 0.96,
+              color: isGratisHit ? '#22C55E' : '#F8FAFC',
+              letterSpacing: -2,
+              textAlign: 'center',
+              textShadow: isGratisHit
+                ? '0 0 42px rgba(34,197,94,0.45)'
+                : '0 6px 24px rgba(0,0,0,0.4)',
+            }}
+          >
+            {isGratisHit ? 'GRATIS' : 'HECHOS CON IA'}
+          </div>
+
           <div
             style={{
               display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 28,
-              transform: `scale(${0.82 + enterZoom * 0.18})`,
+              gap: 14,
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              marginTop: 8,
             }}
           >
-            <div
-              style={{
-                backgroundColor: THEME.white,
-                border: `7px solid ${THEME.ink}`,
-                borderRadius: 999,
-                padding: '14px 40px',
-                boxShadow: `0 8px 0 ${THEME.ink}`,
-                fontFamily: FONT_FAMILY,
-                fontWeight: 900,
-                fontSize: 44,
-                letterSpacing: 1,
-                color: THEME.ink,
-                textTransform: 'uppercase',
-              }}
-            >
-              ¿SIGUES PAGANDO
-            </div>
-
-            {/* Palabra clave DÓLARES con ZOOM FUERTE */}
-            <div
-              style={{
-                backgroundColor: '#FFD60A',
-                border: `10px solid ${THEME.ink}`,
-                borderRadius: 36,
-                padding: '28px 54px',
-                boxShadow: `0 18px 0 ${THEME.ink}`,
-                transform: `rotate(-3deg) scale(${frame >= dolaresFrame ? 0.8 + dolaresPop * 0.34 : 0.94})`,
-              }}
-            >
+            {(isGratisHit
+              ? ['ILIMITADOS', '9:16 VERTICAL', 'SIN MARCA']
+              : ['9:16 TIKTOK', 'AUTOMÁTICO', 'SUBTÍTULOS']
+            ).map((label) => (
               <div
+                key={label}
                 style={{
+                  padding: '10px 24px',
+                  borderRadius: 999,
+                  backgroundColor: isGratisHit
+                    ? 'rgba(34,197,94,0.16)'
+                    : 'rgba(148,163,184,0.12)',
+                  border: isGratisHit
+                    ? '2px solid rgba(34,197,94,0.5)'
+                    : '2px solid rgba(148,163,184,0.2)',
                   fontFamily: FONT_FAMILY,
-                  fontWeight: 900,
-                  fontSize: 138,
-                  lineHeight: 0.95,
-                  color: THEME.ink,
-                  letterSpacing: -2,
-                  whiteSpace: 'nowrap',
+                  fontWeight: 800,
+                  fontSize: 26,
+                  color: isGratisHit ? '#86EFAC' : '#CBD5E1',
                 }}
               >
-                DÓLARES
+                {label}
               </div>
-            </div>
-
-            <div
-              style={{
-                fontFamily: FONT_FAMILY,
-                fontWeight: 900,
-                fontSize: 66,
-                color: THEME.white,
-                textTransform: 'uppercase',
-                textAlign: 'center',
-                WebkitTextStroke: `8px ${THEME.ink}`,
-                paintOrder: 'stroke fill',
-                textShadow: `0 8px 0 ${THEME.ink}`,
-              }}
-            >
-              CAROS PARA ANIMAR?
-            </div>
+            ))}
           </div>
-        ) : (
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 30,
-            }}
-          >
-            <div
-              style={{
-                backgroundColor: '#FF3B4E',
-                border: `8px solid ${THEME.ink}`,
-                borderRadius: 28,
-                padding: '16px 46px',
-                boxShadow: `0 10px 0 ${THEME.ink}`,
-                fontFamily: FONT_FAMILY,
-                fontWeight: 900,
-                fontSize: 54,
-                color: THEME.white,
-                textTransform: 'uppercase',
-                textShadow: `0 4px 0 ${THEME.ink}`,
-                transform: 'rotate(2deg)',
-              }}
-            >
-              ¡DEJA DE PERDER TU
-            </div>
-
-            {/* Palabra clave PLATA con ZOOM FUERTE */}
-            <div
-              style={{
-                backgroundColor: THEME.white,
-                border: `11px solid ${THEME.ink}`,
-                borderRadius: 40,
-                padding: '30px 72px',
-                boxShadow: `0 20px 0 ${THEME.ink}`,
-                transform: `rotate(-3deg) scale(${frame >= plataFrame ? 0.78 + plataPop * 0.42 : 0.92})`,
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: FONT_FAMILY,
-                  fontWeight: 900,
-                  fontSize: 172,
-                  lineHeight: 0.92,
-                  color: '#FF3B4E',
-                  WebkitTextStroke: `6px ${THEME.ink}`,
-                  paintOrder: 'stroke fill',
-                  textShadow: `0 10px 0 ${THEME.ink}`,
-                }}
-              >
-                PLATA!
-              </div>
-            </div>
-          </div>
-        )}
+        </div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
